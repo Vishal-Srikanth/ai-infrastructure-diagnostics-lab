@@ -1,0 +1,5 @@
+mode,run,requests,successful,failed,correct,error_rate_pct,prediction_agreement_pct,elapsed_seconds,throughput_rps,mean_latency_ms,p50_latency_ms,p95_latency_ms,p99_latency_ms,min_latency_ms,max_latency_ms,std_latency_ms,mean_inference_ms,p95_inference_ms
+kubernetes,1,300,300,0,300,0.0,100.0,0.906,331.081,2.991,2.898,3.432,4.163,2.749,6.291,0.309,2.441,2.766
+kubernetes,2,300,300,0,300,0.0,100.0,0.895,335.307,2.954,2.886,3.28,3.869,2.746,5.547,0.272,2.418,2.68
+kubernetes,3,300,300,0,300,0.0,100.0,1.055,284.417,3.484,2.931,3.819,6.049,2.762,119.497,6.732,2.911,3.118
+kubernetes,aggregate,900,900,0,900,0.0,100.0,2.856,315.169,3.143,2.902,3.545,4.951,2.746,119.497,3.901,2.59,2.856
