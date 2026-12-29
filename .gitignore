@@ -21,3 +21,5 @@ app.conf
 
 # Editor settings
 .vscode/
+# generated model artifact
+app/model.joblib

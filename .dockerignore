@@ -16,3 +16,4 @@ docs
 results
 experiments
 .ipynb_checkpoints
+app/model.joblib
