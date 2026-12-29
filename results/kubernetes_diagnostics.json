@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-12-29T12:44:05.747923+00:00",
+  "mode": "kubernetes",
+  "duration_seconds": 0.445,
+  "overall": "WARN",
+  "summary": {
+    "PASS": 15,
+    "WARN": 1,
+    "FAIL": 0,
+    "SKIP": 1
+  },
+  "checks": [
+    {
+      "category": "system",
+      "check": "environment",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "uptime",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "cpu_load",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "available_memory",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "swap_usage",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "disk_usage",
+      "status": "PASS"
+    },
+    {
+      "category": "network",
+      "check": "interfaces",
+      "status": "PASS"
+    },
+    {
+      "category": "network",
+      "check": "routing",
+      "status": "PASS"
+    },
+    {
+      "category": "network",
+      "check": "listening_ports",
+      "status": "PASS"
+    },
+    {
+      "category": "application",
+      "check": "health",
+      "status": "PASS"
+    },
+    {
+      "category": "docker",
+      "check": "mode_selection",
+      "status": "SKIP"
+    },
+    {
+      "category": "kubernetes",
+      "check": "k3s_service",
+      "status": "PASS"
+    },
+    {
+      "category": "kubernetes",
+      "check": "api_readiness",
+      "status": "PASS"
+    },
+    {
+      "category": "kubernetes",
+      "check": "node_health",
+      "status": "PASS"
+    },
+    {
+      "category": "kubernetes",
+      "check": "deployment_readiness",
+      "status": "PASS"
+    },
+    {
+      "category": "kubernetes",
+      "check": "pod_health",
+      "status": "PASS"
+    },
+    {
+      "category": "kubernetes",
+      "check": "warning_events",
+      "status": "WARN"
+    }
+  ],
+  "resource_metrics": {
+    "cpu_load": {
+      "logical_cpus": 2,
+      "load_1m": 0.103515625,
+      "load_5m": 0.173828125,
+      "load_15m": 0.2353515625,
+      "normalized_load": 0.052
+    },
+    "available_memory": {
+      "total_mib": 1959.46,
+      "available_mib": 1089.83,
+      "available_pct": 55.62
+    },
+    "swap_usage": {
+      "total_mib": 2048.0,
+      "used_mib": 18.62,
+      "used_pct": 0.91
+    },
+    "disk_usage": {
+      "mountpoint": "/",
+      "total_gib": 28.33,
+      "used_gib": 8.12,
+      "free_gib": 18.75,
+      "used_pct": 28.65
+    }
+  }
+}
