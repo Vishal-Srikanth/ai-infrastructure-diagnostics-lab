@@ -23,3 +23,20 @@ app.conf
 .vscode/
 # generated model artifact
 app/model.joblib
+
+# Kubernetes credentials and local evidence
+.kube/
+kubeconfig
+kubeconfig.yaml
+evidence/
+raw_diagnostics/
+failed-exports/
+
+# Generated container archives
+*.tar
+*.tar.gz
+*.oci
+
+# Additional local credentials
+*.p12
+*.pfx

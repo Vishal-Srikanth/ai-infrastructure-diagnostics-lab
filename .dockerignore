@@ -17,3 +17,29 @@ results
 experiments
 .ipynb_checkpoints
 app/model.joblib
+
+# Recursive Python caches
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+.pytest_cache
+
+# Documentation and analysis artifacts
+assets
+notebooks
+*.ipynb
+README.md
+
+# Local evidence and credentials
+evidence
+raw_diagnostics
+failed-exports
+.kube
+kubeconfig
+kubeconfig.yaml
+*.tar
+*.tar.gz
+*.oci
+*.p12
+*.pfx
