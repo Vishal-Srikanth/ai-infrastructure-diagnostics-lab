@@ -180,7 +180,7 @@ def summarize(rows,elapsed):
 def write_csv(path,rows):
     with path.open("x",newline="") as file:
         writer=csv.DictWriter(
-            file,fieldnames=list(rows[0].keys(),lineterminator="\n")
+            file,fieldnames=list(rows[0].keys()),lineterminator="\n"
         )
         writer.writeheader()
         writer.writerows(rows)
