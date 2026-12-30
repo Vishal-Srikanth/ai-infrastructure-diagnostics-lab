@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-12-30T17:15:46.259431+00:00",
+  "mode": "native",
+  "duration_seconds": 0.021,
+  "overall": "PASS",
+  "summary": {
+    "PASS": 10,
+    "WARN": 0,
+    "FAIL": 0,
+    "SKIP": 2
+  },
+  "checks": [
+    {
+      "category": "system",
+      "check": "environment",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "uptime",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "cpu_load",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "available_memory",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "swap_usage",
+      "status": "PASS"
+    },
+    {
+      "category": "system",
+      "check": "disk_usage",
+      "status": "PASS"
+    },
+    {
+      "category": "network",
+      "check": "interfaces",
+      "status": "PASS"
+    },
+    {
+      "category": "network",
+      "check": "routing",
+      "status": "PASS"
+    },
+    {
+      "category": "network",
+      "check": "listening_ports",
+      "status": "PASS"
+    },
+    {
+      "category": "application",
+      "check": "health",
+      "status": "PASS"
+    },
+    {
+      "category": "docker",
+      "check": "mode_selection",
+      "status": "SKIP"
+    },
+    {
+      "category": "kubernetes",
+      "check": "mode_selection",
+      "status": "SKIP"
+    }
+  ],
+  "resource_metrics": {
+    "cpu_load": {
+      "logical_cpus": 2,
+      "load_1m": 0.01220703125,
+      "load_5m": 0.01123046875,
+      "load_15m": 0.0,
+      "normalized_load": 0.006
+    },
+    "available_memory": {
+      "total_mib": 1959.45,
+      "available_mib": 1621.21,
+      "available_pct": 82.74
+    },
+    "swap_usage": {
+      "total_mib": 2048.0,
+      "used_mib": 0.0,
+      "used_pct": 0.0
+    },
+    "disk_usage": {
+      "mountpoint": "/",
+      "total_gib": 28.33,
+      "used_gib": 8.0,
+      "free_gib": 18.86,
+      "used_pct": 28.24
+    }
+  },
+  "provenance": "Sanitized transcription of recorded diagnostic output."
+}

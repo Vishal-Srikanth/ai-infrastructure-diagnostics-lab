@@ -782,3 +782,139 @@ not measured.
 
 All reported findings are limited to the laboratory
 configuration and observed experimental evidence.
+
+---
+
+## Final Experimental Evidence Addendum
+
+### OBS-005: Kubernetes Inference Latency Outlier
+
+During BENCH-K8S-001, Run 3, Request 199 recorded
+an end-to-end latency of 119.497 ms.
+
+The timed inference operation accounted for 118.666 ms,
+or approximately 99.30% of the request latency.
+
+The request completed successfully with the expected
+prediction.
+
+No corresponding kernel warnings were found during
+the inspected time window.
+
+The underlying cause remains undetermined. The inference
+timer measures elapsed wall-clock duration rather than
+isolated CPU execution time.
+
+The original measurement was retained.
+
+### OBS-006: Benchmark Evidence Export Failure
+
+BENCH-DOCKER-001 completed all 900 measured requests
+successfully but failed during CSV serialization.
+
+Root cause:
+
+The lineterminator argument was incorrectly passed
+to list() instead of csv.DictWriter().
+
+The resulting TypeError interrupted evidence export.
+The request CSV was empty and the summary CSV was absent.
+
+Remediation:
+
+- Corrected the CSV writer argument placement.
+- Preserved the failed export outside the repository.
+- Verified CSV serialization using a functional test.
+- Verified exclusive file creation behavior.
+- Executed an 18-request end-to-end smoke benchmark.
+- Confirmed existing Kubernetes evidence integrity.
+
+The correction was committed as e291266.
+
+BENCH-DOCKER-002 was executed as the official replacement
+experiment and produced complete, validated evidence.
+
+The original experiment was excluded because of the
+instrumentation failure, not its measured performance.
+
+### OBS-007: Native Inference Latency Outlier
+
+During BENCH-NATIVE-001, Run 3, Request 92 recorded
+an end-to-end latency of 82.610 ms.
+
+The timed inference operation accounted for 81.690 ms,
+or approximately 98.89% of the request latency.
+
+The request successfully returned the expected
+degraded classification.
+
+Docker and Kubernetes services were inactive during
+the native experiment.
+
+This demonstrates that similar latency spikes can occur
+without active containerization or orchestration.
+
+A shared underlying cause between OBS-005 and OBS-007
+has not been established.
+
+Both original measurements were retained.
+
+### OBS-008: Runtime Lifecycle and Residual Workloads
+
+Stopping the K3s systemd service did not immediately
+terminate all associated container workloads.
+
+Residual runtime processes and application workloads
+were identified through process inspection.
+
+The K3s killall utility was used to clean up runtime
+processes and networking while preserving cluster data.
+
+A subsequent fresh-boot baseline confirmed the absence
+of active runtime services and residual workloads.
+
+Operational lessons:
+
+- Service inactivity does not guarantee workload termination.
+- Verify processes and listening sockets after runtime shutdown.
+- Distinguish runtime cleanup from cluster uninstallation.
+- Disable unnecessary automatic service startup in constrained
+  experimental environments.
+
+### Final Automated Diagnostic Validation
+
+| Environment | PASS | WARN | FAIL | SKIP | Overall |
+|---|---:|---:|---:|---:|---|
+| Native | 10 | 0 | 0 | 2 | PASS |
+| Docker | 14 | 0 | 0 | 1 | PASS |
+| Kubernetes | 15 | 1 | 0 | 1 | WARN |
+
+The Kubernetes warning reflected historical readiness
+failure evidence associated with INC-004.
+
+Skipped checks were intentional and environment-specific.
+
+Sanitized diagnostic evidence is available in results/.
+The Docker report is a partial evidence summary rather
+than a complete individual-check export.
+
+### Final Benchmark Evidence
+
+All three deployment environments completed 900 official
+measured requests each.
+
+Consolidated validation confirmed 2,700 successful requests
+and 100% agreement with the expected synthetic labels.
+
+All six request and summary CSV checksums matched their
+previously recorded values.
+
+Resource snapshots were consolidated into:
+
+    results/resource_snapshots.csv
+
+Following experimental completion, all runtime services
+were inactive, no residual workload processes were detected,
+and port 8000 was available.
+
+Final VM used memory was 238 MiB with zero swap usage.

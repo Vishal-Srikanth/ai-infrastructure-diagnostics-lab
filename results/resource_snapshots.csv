@@ -1,0 +1,7 @@
+mode,snapshot,vm_used_mib,vm_available_mib,vm_swap_used_mib,app_rss_mib
+kubernetes,pre,829,1129,18,147.44
+kubernetes,post,818,1140,18,147.65
+docker,pre,404,1554,0,146.16
+docker,post,395,1564,0,146.20
+native,pre,339,1619,0,144.67
+native,post,340,1618,0,145.03

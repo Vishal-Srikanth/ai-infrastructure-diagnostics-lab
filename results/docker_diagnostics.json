@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-30T16:21:15.667+00:00",
+  "mode": "docker",
+  "duration_seconds": 1.097,
+  "overall": "PASS",
+  "summary": {
+    "PASS": 14,
+    "WARN": 0,
+    "FAIL": 0,
+    "SKIP": 1
+  },
+  "resource_metrics": {
+    "available_memory": {
+      "total_mib": 1959.45,
+      "available_mib": 1552.55,
+      "available_pct": 79.23
+    },
+    "swap_usage": {
+      "used_mib": 0.0
+    },
+    "cpu_load": {
+      "logical_cpus": 2,
+      "load_1m": 0.0503,
+      "normalized_load": 0.025
+    }
+  },
+  "provenance": "Sanitized partial transcription of recorded diagnostic output."
+}
