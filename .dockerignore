@@ -43,3 +43,7 @@ kubeconfig.yaml
 *.oci
 *.p12
 *.pfx
+
+# isolated reporting environment
+.report-venv
+requirements-report.txt

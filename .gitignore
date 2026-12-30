@@ -40,3 +40,10 @@ failed-exports/
 # Additional local credentials
 *.p12
 *.pfx
+
+# isolated reporting environment
+.report-venv/
+
+# Local report export and Jupyter IPC sockets
+/technical_report.html
+/kernel-ipc-[0-9]*

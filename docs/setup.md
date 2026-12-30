@@ -667,3 +667,54 @@ sudo shutdown -h now
 
 The repository provides a reproducible experimental
 workflow rather than a production infrastructure platform.
+
+## Reproduce the technical report
+
+From the repository root, use a separate Python 3.12 environment.
+
+```bash
+python3.12 -m venv .report-venv
+.report-venv/bin/python -m pip install -r requirements-report.txt
+.report-venv/bin/python -m ipykernel install --sys-prefix --name ai-infra-report --display-name "Python (AI Infrastructure Report)"
+```
+
+Skip execution to publish the saved results directly. To refresh the analysis
+from existing evidence, run the following on Linux. The client shuts down
+its kernel on exit and the temporary directory isolates IPC sockets.
+The notebook is written only after successful execution.
+
+```bash
+.report-venv/bin/python - <<'PY'
+from tempfile import TemporaryDirectory
+import nbformat
+from nbclient import NotebookClient
+from traitlets.config import Config
+
+path = "technical_report.ipynb"
+book = nbformat.read(path, as_version=4)
+with TemporaryDirectory(dir="/tmp") as tmp:
+    config = Config()
+    config.AsyncKernelManager.transport = "ipc"
+    config.AsyncKernelManager.ip = tmp + "/report"
+    client = NotebookClient(book, config=config, timeout=120)
+    client.execute()
+nbformat.validate(book)
+nbformat.write(book, path)
+PY
+```
+
+Generate the offline HTML from the trusted, executed notebook.
+
+```bash
+.report-venv/bin/python scripts/export_report.py
+```
+
+The README and notebook use `assets/architecture_diagram.png`. The exporter
+embeds this Canva illustration automatically and falls back to the original
+technical reference, `assets/architecture.svg`, if the PNG is absent.
+Rerun the exporter after replacing the PNG to refresh the embedded image.
+
+Open `technical_report.html` in Chrome. Print to **Save as PDF** with
+A4 portrait, default margins, 100% scale, background graphics enabled
+and browser headers and footers disabled. Review the preview after
+replacing the illustration.
